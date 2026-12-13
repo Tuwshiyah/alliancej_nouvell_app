@@ -2891,3 +2891,484 @@ button:disabled {
     box-shadow: 0 18px 60px rgba(18, 18, 31, 0.18);
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Accueil : palette rééquilibrée (moins de bleu) et finitions        */
+/* ------------------------------------------------------------------ */
+
+.home-screen {
+  --home-bg: #F7F7F4;
+  --home-ink: #17182B;
+  --home-ink-2: #262842;
+  --home-line: #ECECE6;
+  --home-muted: #6B6D7E;
+  background: var(--home-bg);
+}
+
+.home-screen .home-header {
+  background: transparent;
+  color: var(--home-ink);
+  padding: calc(20px + env(safe-area-inset-top)) 20px 8px;
+}
+
+.home-screen .avatar {
+  background: var(--home-ink);
+  color: var(--white);
+  font-size: 17px;
+}
+
+.home-screen .user-greeting {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--home-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.home-screen .user-name {
+  color: var(--home-ink);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.home-screen .notif-button {
+  border: 1px solid var(--home-line);
+  background: var(--white);
+  color: var(--home-ink);
+}
+
+.home-screen .notif-badge {
+  top: 10px;
+  right: 11px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--white);
+  box-sizing: content-box;
+}
+
+/* Carte alliance : encre profonde, une seule touche de bleu en halo */
+.home-screen .alliance-card {
+  position: relative;
+  overflow: hidden;
+  margin-top: 22px;
+  border: 0;
+  border-radius: 24px;
+  padding: 22px 20px 20px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(45, 53, 176, 0.55) 0%, rgba(45, 53, 176, 0) 60%),
+    linear-gradient(160deg, var(--home-ink-2) 0%, var(--home-ink) 100%);
+  box-shadow: 0 18px 32px -18px rgba(23, 24, 43, 0.55);
+}
+
+.home-screen .alliance-card-head {
+  margin-bottom: 18px;
+}
+
+.home-screen .alliance-title-group p {
+  margin-bottom: 8px;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.home-screen .alliance-title-group strong {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.home-screen .late-chip,
+.home-screen .ok-chip {
+  min-height: 28px;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+}
+
+.home-screen .late-chip {
+  background: rgba(255, 77, 79, 0.16);
+  color: #FF8A8B;
+  box-shadow: inset 0 0 0 1px rgba(255, 77, 79, 0.35);
+}
+
+.home-screen .ok-chip {
+  background: rgba(0, 217, 166, 0.16);
+  color: var(--cyan);
+  box-shadow: inset 0 0 0 1px rgba(0, 217, 166, 0.35);
+}
+
+.home-screen .alliance-meta-panel {
+  gap: 12px;
+  border-radius: 16px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
+.home-screen .alliance-meta-line span {
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 500;
+}
+
+.home-screen .alliance-meta-line strong {
+  font-weight: 700;
+}
+
+.home-screen .button-row {
+  margin-top: 18px;
+}
+
+.home-screen .pay-button {
+  min-height: 50px;
+  border-radius: 14px;
+  background: var(--cyan);
+  color: var(--home-ink);
+  font-weight: 700;
+}
+
+.home-screen .qr-button {
+  min-height: 50px;
+  border: 0;
+  border-radius: 14px;
+  padding: 0 16px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+.home-screen .qr-button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Raccourcis : tuiles neutres, icônes colorées par fonction */
+.home-screen .quick-actions {
+  gap: 10px;
+  padding-top: 22px;
+}
+
+.home-screen .quick-action {
+  gap: 8px;
+  border-radius: 18px;
+  padding: 14px 4px 12px;
+  background: var(--white);
+  box-shadow: 0 0 0 1px var(--home-line);
+  color: var(--home-ink);
+}
+
+.home-screen .quick-action-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+}
+
+.home-screen .quick-action-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.home-screen .quick-action-icon.is-primary { background: #EEEFFB; color: var(--primary); }
+.home-screen .quick-action-icon.is-red { background: #FFEDED; color: #E5484D; }
+.home-screen .quick-action-icon.is-orange { background: #FFF2E2; color: #E07B10; }
+.home-screen .quick-action-icon.is-green { background: #E3F8F1; color: #00A876; }
+
+.home-screen .quick-action span:last-child {
+  color: var(--home-ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Activité */
+.home-screen .content-section {
+  padding: 26px 20px calc(32px + env(safe-area-inset-bottom));
+  background: transparent;
+}
+
+.home-screen .section-title {
+  color: var(--home-ink);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.home-screen .see-all {
+  color: var(--home-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.home-screen .payment-list {
+  gap: 10px;
+}
+
+.home-screen .payment-item {
+  gap: 12px;
+  border-radius: 16px;
+  padding: 14px 14px 14px 12px;
+  box-shadow: 0 0 0 1px var(--home-line);
+  text-align: left;
+}
+
+.home-screen .payment-bar {
+  min-height: 44px;
+  width: 4px;
+  border-radius: 4px;
+}
+
+.home-screen .payment-item.is-due .payment-bar { background: #F08A1D; }
+.home-screen .payment-item.is-paid .payment-bar { background: #00A876; }
+
+.home-screen .payment-title {
+  color: var(--home-ink);
+  font-size: 15px;
+}
+
+.home-screen .payment-subtitle,
+.home-screen .payment-date {
+  display: block;
+  overflow: hidden;
+  color: var(--home-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-screen .payment-amount {
+  color: var(--home-ink);
+  font-size: 15px;
+}
+
+.home-screen .payment-hint {
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.home-screen .payment-item.is-due .payment-hint { background: #FFF2E2; color: #B85F00; }
+.home-screen .payment-item.is-paid .payment-hint { background: #E3F8F1; color: #00875F; }
+
+.home-screen .item-chevron {
+  flex: 0 0 auto;
+  color: #B4B5BF;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.home-screen .proche-card {
+  width: 100%;
+  margin-top: 16px;
+  border: 1.5px dashed #D9D9D1;
+  border-radius: 16px;
+  background: transparent;
+}
+
+.home-screen .proche-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: #E3F8F1;
+  color: #00A876;
+}
+
+.home-screen .proche-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.home-screen .proche-title {
+  color: var(--home-ink);
+  font-size: 15px;
+}
+
+.home-screen .proche-desc {
+  display: block;
+  color: var(--home-muted);
+}
+
+/* Progression de l'alliance (12 mois) */
+.home-screen .alliance-progress {
+  display: grid;
+  gap: 10px;
+  border-radius: 16px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
+.alliance-progress-head,
+.alliance-progress-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.alliance-progress-head span {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.alliance-progress-head strong {
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.alliance-progress-head small {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.alliance-progress-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.alliance-progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #00B98D, var(--cyan));
+}
+
+.alliance-progress-foot span {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Montant selon la fréquence : calcul auto depuis le forfait journalier */
+.plan-switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 12px;
+  border-radius: 14px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.plan-option {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  border-radius: 11px;
+  padding: 8px 4px;
+}
+
+.plan-option span {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.plan-option strong {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.plan-option.is-active {
+  background: var(--white);
+}
+
+.plan-option.is-active span {
+  color: var(--home-muted);
+}
+
+.plan-option.is-active strong {
+  color: var(--home-ink);
+}
+
+.alliance-next {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.alliance-next svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.alliance-next strong {
+  margin-left: auto;
+  color: var(--white);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Barre de navigation avec icônes */
+.app-shell:has(.bottom-nav) .screen {
+  padding-bottom: calc(92px + env(safe-area-inset-bottom));
+}
+
+.bottom-nav-inner {
+  border-color: #ECECE6;
+  box-shadow: 0 10px 28px rgba(23, 24, 43, 0.1);
+}
+
+.nav-button {
+  gap: 3px;
+  min-height: 54px;
+  align-content: center;
+  color: #8A8C99;
+}
+
+.nav-button svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-button.is-active {
+  background: #17182B;
+  color: var(--white);
+}
+
+.alliance-progress-head {
+  display: grid;
+  gap: 4px;
+}
+
+.alliance-progress-head strong {
+  font-size: 18px;
+}
+
+.bottom-nav-inner {
+  background: var(--white);
+}
+
+.home-screen .quick-action span:last-child {
+  white-space: nowrap;
+}

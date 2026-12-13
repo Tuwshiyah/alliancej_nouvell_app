@@ -640,11 +640,36 @@ function topbar(title, eyebrow = 'Alliance Journaliere', className = '') {
 }
 
 function nav() {
-  return '';
+  const items = [
+    ['home', 'home', 'Accueil'],
+    ['pay', 'wallet', 'Payer'],
+    ['carnet', 'calendar', 'Carnet'],
+    ['alliances', 'heart', 'Alliances'],
+  ];
+
+  // Le parcours de paiement garde sa barre d'action en bas : pas de menu.
+  if (!['home', 'carnet', 'alliances'].includes(state.view)) {
+    return '';
+  }
+
+  return `
+    <nav class="bottom-nav" aria-label="Navigation principale">
+      <div class="bottom-nav-inner">
+        ${items.map(([view, icon, label]) => `
+          <button class="nav-button ${state.view === view ? 'is-active' : ''}" data-view="${view}" type="button">
+            ${uiIcon(icon)}
+            <span>${label}</span>
+          </button>
+        `).join('')}
+      </div>
+    </nav>
+  `;
 }
 
 function uiIcon(name) {
   const icons = {
+    home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>',
+    wallet: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3v3a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V5"/><path d="M20 12v4"/></svg>',
     bell: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 17H9"/><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>',
     heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>',
     alert: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6"/><path d="M12 17h.01"/></svg>',
@@ -795,14 +820,16 @@ function renderHome() {
   const alliance = mainAlliance();
   const impayesCount = IMPAYES.length;
   const hasImpayes = impayesCount > 0;
+  const plan = alliancePlan(alliance);
 
   return `
-    <main class="screen">
+    <main class="screen home-screen has-nav">
       <section class="app-header home-header">
         <div class="header-top">
           <button class="user-info" data-view="alliances" type="button">
             <span class="avatar">J</span>
             <span>
+              <span class="user-greeting">Bonjour,</span>
               <strong class="user-name">Kone Kouadio Jean</strong>
             </span>
           </button>
@@ -823,40 +850,54 @@ function renderHome() {
             </button>
           </div>
 
-          <div class="alliance-meta-panel">
-            <div class="alliance-meta-line">
-              <span>${escapeHtml(paymentFrequencyLabel(alliance.frequence))}</span>
-              <strong>${amountLabel(alliance.montant)}</strong>
+          <div class="alliance-progress">
+            <div class="alliance-progress-head">
+              <span>Versé sur l'année</span>
+              <strong>${amountLabel(fmt(plan.paid))} <small>/ ${amountLabel(fmt(plan.yearly))}</small></strong>
             </div>
-            <div class="alliance-meta-line">
-              <span>Prochain paiement</span>
-              <strong>${escapeHtml(alliance.prochaine)}</strong>
+            <div class="alliance-progress-track"><span style="width:${plan.percent}%;"></span></div>
+            <div class="alliance-progress-foot">
+              <span>${plan.percent} % de l'alliance</span>
+              <span>${escapeHtml(alliance.dateDebut)} → ${escapeHtml(alliance.dateFin)}</span>
             </div>
           </div>
 
-          <div class="alliance-divider"></div>
+          <div class="plan-switch" aria-label="Montant selon la fréquence de paiement">
+            ${plan.options.map((option) => `
+              <div class="plan-option ${option.active ? 'is-active' : ''}">
+                <span>${option.label}</span>
+                <strong>${fmt(option.amount)}</strong>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="alliance-next">
+            ${uiIcon('calendar')}
+            <span>Prochain paiement</span>
+            <strong>${escapeHtml(alliance.prochaine)} · ${amountLabel(alliance.montant)}</strong>
+          </div>
 
           <div class="button-row">
             <button class="pay-button" data-view="pay" type="button">Payer maintenant</button>
-            <button class="qr-button" data-view="cash" type="button">Mon QR code</button>
+            <button class="qr-button" data-view="cash" type="button">${uiIcon('qr')}<span>Mon QR</span></button>
           </div>
         </div>
 
         <div class="quick-actions">
           <button class="quick-action" data-view="alliances" type="button">
-            <span class="quick-action-icon">${uiIcon('heart')}</span>
+            <span class="quick-action-icon is-primary">${uiIcon('heart')}</span>
             <span>Mon alliance</span>
           </button>
           <button class="quick-action" data-view="impayes" type="button">
-            <span class="quick-action-icon" style="color:#FF4D4F;">${uiIcon('alert')}</span>
-            <span>Impayes</span>
+            <span class="quick-action-icon is-red">${uiIcon('alert')}</span>
+            <span>Impayés</span>
           </button>
           <button class="quick-action" data-view="carnet" type="button">
-            <span class="quick-action-icon" style="color:#F08A1D;">${uiIcon('calendar')}</span>
+            <span class="quick-action-icon is-orange">${uiIcon('calendar')}</span>
             <span>Mon carnet</span>
           </button>
           <button class="quick-action" data-view="alliances" type="button">
-            <span class="quick-action-icon" style="color:#00A876;">${uiIcon('plusCircle')}</span>
+            <span class="quick-action-icon is-green">${uiIcon('plusCircle')}</span>
             <span>Souscrire</span>
           </button>
         </div>
@@ -864,34 +905,56 @@ function renderHome() {
 
       <section class="content-section">
         <div class="section-header">
-          <h2 class="section-title">Mon activite</h2>
-          <button class="see-all" data-view="tracking" type="button">Voir Tout</button>
+          <h2 class="section-title">Mon activité</h2>
+          <button class="see-all" data-view="tracking" type="button">Voir tout</button>
         </div>
         <div class="payment-list">
-          ${timelineItem('Kone Kouadio Jean', 'Hebdomadaire', '12 Avr 2026', '7 000 CFA', 'a payer', '#F08A1D')}
-          ${timelineItem('Kone Ibrahim', 'Mensuel', '30 Avr 2026', '30 000 CFA', 'a payer', '#F08A1D')}
-          ${timelineItem('Kone Amara', 'Mensuel', '30 Avr 2026', '60 000 CFA', 'a payer', '#F08A1D')}
-          ${timelineItem('Kone Kouadio Jean', 'Hebdomadaire • Wave', '05 Avr 2026', '7 000 CFA', 'paye', '#00A876')}
-          ${timelineItem('Kone Amara', 'Mensuel • Orange Money', '31 Mar 2026', '60 000 CFA', 'paye', '#00A876')}
+          ${timelineItem('Kone Kouadio Jean', 'Hebdomadaire', '12 Avr 2026', '7 000 CFA', 'a payer')}
+          ${timelineItem('Kone Ibrahim', 'Mensuel', '30 Avr 2026', '30 000 CFA', 'a payer')}
+          ${timelineItem('Kone Amara', 'Mensuel', '30 Avr 2026', '60 000 CFA', 'a payer')}
+          ${timelineItem('Kone Kouadio Jean', 'Hebdomadaire • Wave', '05 Avr 2026', '7 000 CFA', 'paye')}
+          ${timelineItem('Kone Amara', 'Mensuel • Orange Money', '31 Mar 2026', '60 000 CFA', 'paye')}
         </div>
 
         <button class="proche-card" data-view="alliances" type="button">
-          <span class="proche-icon">P</span>
+          <span class="proche-icon">${uiIcon('plusCircle')}</span>
           <span class="payment-info">
             <strong class="proche-title">Souscrire pour un proche</strong>
-            <span class="proche-desc">Conjoint, enfant, parent... gerez leurs alliances depuis votre compte</span>
+            <span class="proche-desc">Conjoint, enfant, parent… gérez leurs alliances depuis votre compte</span>
           </span>
-          <span style="color:#1B2091;">›</span>
+          <span class="item-chevron">›</span>
         </button>
       </section>
     </main>
   `;
 }
 
-function timelineItem(name, type, date, amount, status, color) {
+// Montants calcules a partir du forfait journalier choisi (alliance sur 1 an).
+function alliancePlan(alliance) {
+  const daily = Number(String(alliance.forfait).replace(/[^\d]/g, '')) || 0;
+  const paid = Number(String(alliance.totalPaye).replace(/[^\d]/g, '')) || 0;
+  const yearly = daily * 365;
+  const frequency = normalize(alliance.frequence);
+  const options = [
+    { key: 'journalier', label: 'Jour', amount: daily },
+    { key: 'hebdomadaire', label: 'Semaine', amount: daily * 7 },
+    { key: 'mensuel', label: 'Mois', amount: daily * 30 },
+  ].map((option) => ({ ...option, active: frequency.includes(option.key) }));
+
+  return {
+    daily,
+    paid,
+    yearly,
+    options,
+    percent: yearly ? Math.min(100, Math.round((paid / yearly) * 100)) : 0,
+  };
+}
+
+function timelineItem(name, type, date, amount, status) {
+  const toPay = status.includes('payer');
   return `
-    <button class="payment-item" data-view="${status.includes('payer') ? 'pay' : 'tracking'}" type="button">
-      <span class="payment-bar" style="background:${color};"></span>
+    <button class="payment-item ${toPay ? 'is-due' : 'is-paid'}" data-view="${toPay ? 'pay' : 'tracking'}" type="button">
+      <span class="payment-bar"></span>
       <span class="payment-info">
         <strong class="payment-title">${escapeHtml(name)}</strong>
         <span class="payment-subtitle">${escapeHtml(type)}</span>
@@ -899,9 +962,9 @@ function timelineItem(name, type, date, amount, status, color) {
       </span>
       <span class="payment-right">
         <strong class="payment-amount">${escapeHtml(amount)}</strong>
-        <span class="payment-hint" style="color:${status.includes('payer') ? '#C76A00' : '#00875F'};">${escapeHtml(status)}</span>
+        <span class="payment-hint">${toPay ? 'À payer' : 'Payé'}</span>
       </span>
-      <span style="color:#4A4D63;">›</span>
+      <span class="item-chevron">›</span>
     </button>
   `;
 }
@@ -1811,6 +1874,7 @@ function render() {
   };
 
   app.innerHTML = `${screens[state.view]()}${nav()}`;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', state.view === 'home' ? '#F7F7F4' : '#1B2091');
 }
 
 function readPaymentForm(form) {

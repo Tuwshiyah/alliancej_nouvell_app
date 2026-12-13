@@ -1,9 +1,9 @@
-const CACHE_NAME = 'alliance-journaliere-web-pwa-v62';
+const CACHE_NAME = 'alliance-journaliere-web-pwa-v64';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=62',
-  './app.js?v=62',
+  './styles.css?v=64',
+  './app.js?v=64',
   './assets/logos-de-visa-et-mastercard-102631953.webp',
   './assets/wave-logo.jpeg',
   './assets/orange-money-logo.png',
